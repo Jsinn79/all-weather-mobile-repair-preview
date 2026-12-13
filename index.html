@@ -77,6 +77,28 @@ h1 .accent{color:#F87171}
 .hero-card .call{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .hero-card .call a{color:#fff;font-weight:800;font-size:1.25rem;text-decoration:none}
 
+
+/* Visual-first hero */
+.hero-visual .hero-grid{gap:22px;padding:22px 0 32px}
+.hero-art{margin:0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px rgba(0,0,0,.45);background:#F8FAFC;order:-1}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-visual h1{font-size:clamp(1.85rem,6vw,3rem);margin:14px 0 12px}
+.hero-visual .hero-actions{margin-top:22px}
+.hero-visual .hero-points{margin-top:20px}
+section.why-strip{padding:28px 0;background:var(--ink);color:#E2E8F0;border-top:1px solid rgba(255,255,255,.06)}
+.why-strip .hero-card{background:transparent;border:0;padding:0;backdrop-filter:none}
+.why-strip .hero-card ul{gap:16px}
+@media (min-width:760px){
+  .why-strip .hero-card{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center}
+  .why-strip .hero-card ul{grid-template-columns:repeat(3,1fr)}
+  .why-strip .hero-card .call{grid-column:1/-1}
+}
+@media (min-width:900px){
+  .hero-visual .hero-grid{grid-template-columns:.95fr 1.05fr;gap:44px;padding:56px 0 64px}
+  .hero-visual .hero-art{order:0}
+  section.why-strip{padding:32px 0}
+}
+
 /* Sections */
 section{padding:64px 0}
 .eyebrow{color:var(--red);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
@@ -199,9 +221,15 @@ body{padding-bottom:76px}
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero-visual" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <div>
+      <figure class="hero-art">
+        <picture>
+          <source srcset="hero-illustration.webp" type="image/webp">
+          <img src="hero-illustration.png" width="1152" height="864" fetchpriority="high" decoding="async" alt="Cartoon illustration of a friendly mobile mechanic with a red rolling toolbox and wrench kneeling beside a customer's car with the hood open in a driveway, a service van parked behind, with pine trees in the background">
+        </picture>
+      </figure>
+      <div class="hero-copy">
         <span class="badge"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 ★ · 97 Google Reviews · Spokane, WA</span>
         <h1 id="hero-title">Spokane's Mobile Mechanic — <span class="accent">We Come to You, Rain or Snow</span></h1>
         <p class="lead">Skip the tow truck and the shop waiting room. On-site auto repair at your home, your workplace, or the roadside, anywhere in Spokane and Spokane Valley.</p>
@@ -215,6 +243,11 @@ body{padding-bottom:76px}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Serving Spokane County</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="why-strip" aria-label="Why mobile repair">
+    <div class="wrap">
       <aside class="hero-card" aria-label="Why mobile repair">
         <h3>Why call a mobile mechanic?</h3>
         <ul>
